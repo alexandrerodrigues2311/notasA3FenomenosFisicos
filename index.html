@@ -1,0 +1,2050 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrega A3 | Análise de Fenômenos Físicos da Natureza</title>
+  <meta name="description" content="Painel de projetos entregues para atribuição de nota 1,0 na composição da A3.">
+  <style>
+    :root {
+      --purple-900: #2e103f;
+      --purple-800: #4b176a;
+      --purple-700: #662381;
+      --magenta-700: #9d1b80;
+      --magenta-600: #bd1b7c;
+      --gold-500: #f4a62a;
+      --gold-300: #ffd879;
+      --ink: #211629;
+      --muted: #6f6478;
+      --line: #e9deee;
+      --soft: #fcf8fd;
+      --white: #ffffff;
+      --ok: #0f7b5f;
+      --shadow: 0 18px 45px rgba(62, 24, 84, .12);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(157, 27, 128, .12), transparent 32rem),
+        radial-gradient(circle at 85% 10%, rgba(244, 166, 42, .16), transparent 28rem),
+        var(--soft);
+      line-height: 1.5;
+    }
+
+    a { color: inherit; }
+
+    .page {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0 54px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 28px;
+      border: 1px solid rgba(102, 35, 129, .12);
+      border-radius: calc(var(--radius) + 10px);
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, .96), rgba(255, 255, 255, .78)),
+        linear-gradient(135deg, rgba(102, 35, 129, .14), rgba(189, 27, 124, .10), rgba(244, 166, 42, .14));
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -90px -120px auto;
+      width: 340px;
+      height: 340px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(102, 35, 129, .12), rgba(244, 166, 42, .22));
+      pointer-events: none;
+    }
+
+    .brand-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .logo-card {
+      width: 202px;
+      min-height: 92px;
+      display: grid;
+      place-items: center;
+      padding: 14px 18px;
+      border-radius: 20px;
+      background: var(--white);
+      border: 1px solid rgba(102, 35, 129, .12);
+      box-shadow: 0 10px 28px rgba(62, 24, 84, .08);
+    }
+
+    .logo-card img {
+      width: 100%;
+      max-width: 170px;
+      height: auto;
+      display: block;
+    }
+
+    .hero-copy { flex: 1 1 440px; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+      color: var(--purple-700);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--purple-700), var(--magenta-600), var(--gold-500));
+    }
+
+    h1 {
+      max-width: 820px;
+      margin: 0;
+      color: var(--purple-900);
+      font-size: clamp(2rem, 4.2vw, 4rem);
+      line-height: .98;
+      letter-spacing: -.055em;
+    }
+
+    .subtitle {
+      max-width: 810px;
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .teacher {
+      margin: 14px 0 0;
+      font-weight: 800;
+      color: var(--purple-800);
+    }
+
+    .stats {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .stat {
+      padding: 17px 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .82);
+      border: 1px solid rgba(102, 35, 129, .12);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--purple-900);
+      font-size: 1.8rem;
+      line-height: 1;
+      letter-spacing: -.04em;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: .88rem;
+      font-weight: 650;
+    }
+
+    .note-banner {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin: 22px 0;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(244, 166, 42, .14);
+      border: 1px solid rgba(244, 166, 42, .34);
+      color: #4e3a0b;
+    }
+
+    .note-banner strong { color: var(--purple-900); }
+
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      margin: 22px 0;
+      padding: 14px;
+      border: 1px solid rgba(102, 35, 129, .12);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, .86);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(62, 24, 84, .08);
+    }
+
+    .control-grid {
+      display: grid;
+      grid-template-columns: minmax(240px, 1fr) minmax(210px, .45fr) auto;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .input, .select {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--white);
+      padding: 0 14px;
+      color: var(--ink);
+      font: inherit;
+      outline: none;
+    }
+
+    .input:focus, .select:focus {
+      border-color: rgba(157, 27, 128, .65);
+      box-shadow: 0 0 0 4px rgba(157, 27, 128, .10);
+    }
+
+    .tabs {
+      display: inline-flex;
+      gap: 8px;
+      padding: 5px;
+      border-radius: 16px;
+      background: #f4edf7;
+      white-space: nowrap;
+    }
+
+    .tab {
+      min-height: 36px;
+      border: 0;
+      border-radius: 12px;
+      padding: 0 13px;
+      background: transparent;
+      color: var(--purple-800);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      color: var(--white);
+      background: linear-gradient(135deg, var(--purple-700), var(--magenta-700));
+      box-shadow: 0 8px 18px rgba(102, 35, 129, .18);
+    }
+
+    .quick-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      border: 1px solid rgba(102, 35, 129, .16);
+      border-radius: 999px;
+      padding: 0 15px;
+      background: var(--white);
+      color: var(--purple-800);
+      text-decoration: none;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+      border-color: rgba(157, 27, 128, .35);
+      box-shadow: 0 8px 22px rgba(62, 24, 84, .12);
+    }
+
+    .button.primary {
+      border: 0;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--purple-700), var(--magenta-700));
+    }
+
+    .button.gold {
+      border: 0;
+      color: #3f2900;
+      background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-end;
+      margin: 28px 0 16px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      color: var(--purple-900);
+      font-size: clamp(1.35rem, 2.4vw, 2rem);
+      letter-spacing: -.035em;
+    }
+
+    .section-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+    }
+
+    .result-count {
+      flex: 0 0 auto;
+      color: var(--purple-700);
+      font-size: .92rem;
+      font-weight: 800;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      padding: 20px;
+      border: 1px solid rgba(102, 35, 129, .12);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .90);
+      box-shadow: 0 12px 26px rgba(62, 24, 84, .08);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--purple-700), var(--magenta-600), var(--gold-500));
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 28px;
+      border-radius: 999px;
+      padding: 0 10px;
+      background: #f5edf7;
+      color: var(--purple-800);
+      font-size: .78rem;
+      font-weight: 850;
+      letter-spacing: .02em;
+    }
+
+    .grade {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      border-radius: 999px;
+      padding: 0 11px;
+      background: rgba(15, 123, 95, .10);
+      color: var(--ok);
+      font-size: .82rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .card h3 {
+      margin: 0;
+      color: var(--purple-900);
+      font-size: 1.2rem;
+      line-height: 1.18;
+      letter-spacing: -.025em;
+    }
+
+    .meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 11px 0 14px;
+      color: var(--muted);
+      font-size: .86rem;
+      font-weight: 650;
+    }
+
+    .purpose {
+      margin: 0 0 12px;
+      color: #43354d;
+    }
+
+    details {
+      border-radius: 15px;
+      background: #fbf7fd;
+      border: 1px solid rgba(102, 35, 129, .10);
+    }
+
+    details summary {
+      padding: 10px 12px;
+      color: var(--purple-800);
+      cursor: pointer;
+      font-size: .9rem;
+      font-weight: 850;
+    }
+
+    details p {
+      margin: 0;
+      padding: 0 12px 12px;
+      color: #4d4156;
+      font-size: .92rem;
+    }
+
+    .students {
+      margin-top: 14px;
+    }
+
+    .students h4 {
+      margin: 0 0 8px;
+      color: var(--purple-900);
+      font-size: .94rem;
+    }
+
+    .student-list {
+      display: grid;
+      gap: 7px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .student-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid #eee4f3;
+      color: #2d2234;
+      font-size: .9rem;
+    }
+
+    .student-list small {
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .raw-students {
+      margin-top: 10px;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 15px;
+    }
+
+    .empty {
+      padding: 28px;
+      border: 1px dashed rgba(102, 35, 129, .25);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, .62);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid rgba(102, 35, 129, .12);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, .92);
+      box-shadow: 0 12px 26px rgba(62, 24, 84, .08);
+    }
+
+    table {
+      width: 100%;
+      min-width: 980px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #eee5f2;
+      text-align: left;
+      vertical-align: top;
+      font-size: .92rem;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #f7eff9;
+      color: var(--purple-900);
+      font-size: .78rem;
+      letter-spacing: .055em;
+      text-transform: uppercase;
+    }
+
+    tbody tr:hover { background: #fffaf0; }
+
+    .student-name { font-weight: 800; color: var(--purple-900); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 25px;
+      border-radius: 999px;
+      padding: 0 9px;
+      background: rgba(15, 123, 95, .10);
+      color: var(--ok);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .small-link {
+      color: var(--magenta-700);
+      font-weight: 850;
+      text-decoration: none;
+    }
+
+    .small-link:hover { text-decoration: underline; }
+
+
+
+    .names-panel {
+      border: 1px solid rgba(102, 35, 129, .12);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, .92);
+      box-shadow: 0 12px 26px rgba(62, 24, 84, .08);
+      padding: 18px;
+    }
+
+    .names-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      columns: 3 240px;
+      column-gap: 26px;
+    }
+
+    .names-list li {
+      break-inside: avoid;
+      padding: 8px 0;
+      border-bottom: 1px solid #eee5f2;
+      color: var(--purple-900);
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .duplicate-item strong {
+      display: block;
+      color: var(--purple-900);
+      margin-bottom: 3px;
+    }
+
+    .duplicate-item span {
+      display: block;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .duplicates {
+      margin-top: 22px;
+      overflow: hidden;
+    }
+
+    .duplicates summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .duplicate-list {
+      display: grid;
+      gap: 10px;
+      padding: 0 12px 14px;
+    }
+
+    .duplicate-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--white);
+      border: 1px solid #eee4f3;
+      font-size: .9rem;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(18px);
+      opacity: 0;
+      pointer-events: none;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: var(--purple-900);
+      color: var(--white);
+      font-weight: 800;
+      box-shadow: var(--shadow);
+      transition: opacity .2s ease, transform .2s ease;
+      z-index: 20;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 900px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .control-grid { grid-template-columns: 1fr; }
+      .tabs { width: 100%; justify-content: stretch; }
+      .tab { flex: 1; }
+      .grid { grid-template-columns: 1fr; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (max-width: 560px) {
+      .page { width: min(100% - 20px, 1180px); padding-top: 10px; }
+      .hero { padding: 20px; }
+      .logo-card { width: 170px; }
+      .stats { grid-template-columns: 1fr; }
+      .card { padding: 17px; }
+      .student-list li { flex-direction: column; gap: 2px; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page { width: 100%; padding: 0; }
+      .hero, .card, .table-wrap { box-shadow: none; }
+      .controls, .quick-actions, .duplicates, .toast { display: none !important; }
+      .grid { grid-template-columns: 1fr; }
+      .card { break-inside: avoid; }
+      .button { border: 1px solid #ddd; }
+      a::after { content: " (" attr(href) ")"; font-size: .78em; color: #555; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="brand-row">
+        <div class="logo-card">
+          <img src="data:image/png;base64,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" alt="Ânima Educação">
+        </div>
+
+        <div class="hero-copy">
+          <p class="eyebrow">Entrega A3 · Projetos desenvolvidos</p>
+          <h1>Análise de Fenômenos Físicos da Natureza</h1>
+          <p class="subtitle">Painel de apoio para a atribuição de <strong>1,0 ponto</strong> na composição da A3 aos estudantes que entregaram o projeto.</p>
+          <p class="teacher">Professor: Alexandre de Cássio Rodrigues</p>
+        </div>
+      </div>
+
+      <div class="stats" aria-label="Resumo dos dados">
+        <div class="stat">
+          <strong id="statGroups">–</strong>
+          <span>grupos considerados</span>
+        </div>
+        <div class="stat">
+          <strong id="statStudents">–</strong>
+          <span>estudantes considerados</span>
+        </div>
+        <div class="stat">
+          <strong id="statUnique">–</strong>
+          <span>postagens repetidas removidas</span>
+        </div>
+        <div class="stat">
+          <strong>1,0</strong>
+          <span>nota sugerida para todos</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="note-banner">
+      <span aria-hidden="true">✓</span>
+      <div>
+        <strong>Critério aplicado:</strong> todos os estudantes considerados receberam nota sugerida <strong>1,0</strong>. Quando o mesmo estudante aparece em mais de uma postagem, o painel mantém apenas a postagem mais recente e desconsidera as anteriores para fins de lançamento.
+      </div>
+    </div>
+
+    <section class="controls" aria-label="Filtros do painel">
+      <div class="control-grid">
+        <label>
+          <span class="sr-only">Buscar por estudante, projeto, finalidade, link ou RA</span>
+          <input id="searchInput" class="input" type="search" placeholder="Buscar por estudante, projeto, finalidade, link ou RA…">
+        </label>
+
+        <label>
+          <span class="sr-only">Filtrar por grupo</span>
+          <select id="groupSelect" class="select">
+            <option value="all">Todos os grupos</option>
+          </select>
+        </label>
+
+        <div class="tabs" role="tablist" aria-label="Alternar visualização">
+          <button class="tab active" type="button" data-view="groups">Por grupo</button>
+          <button class="tab" type="button" data-view="students">Por estudante</button>
+          <button class="tab" type="button" data-view="names">Lista alfabética</button>
+        </div>
+      </div>
+      <div class="quick-actions">
+        <button id="clearFilters" class="button" type="button">Limpar filtros</button>
+      </div>
+    </section>
+
+    <section class="section-head">
+      <div>
+        <h2 id="viewTitle">Visão por grupos</h2>
+        <p id="viewSubtitle">Projetos, finalidades, links e integrantes de cada entrega.</p>
+      </div>
+      <div id="resultCount" class="result-count">–</div>
+    </section>
+
+    <section id="groupsView">
+      <div id="cardsGrid" class="grid"></div>
+      <div id="emptyGroups" class="empty hidden">Nenhum grupo encontrado com os filtros aplicados.</div>
+    </section>
+
+    <section id="studentsView" class="hidden">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Estudante</th>
+              <th>RA</th>
+              <th>Grupo</th>
+              <th>Projeto</th>
+              <th>Nota</th>
+              <th>Link</th>
+            </tr>
+          </thead>
+          <tbody id="studentsTable"></tbody>
+        </table>
+      </div>
+      <div id="emptyStudents" class="empty hidden">Nenhum estudante encontrado com os filtros aplicados.</div>
+    </section>
+
+    <section id="namesView" class="hidden">
+      <div class="names-panel">
+        <ul id="namesList" class="names-list" aria-label="Lista alfabética de estudantes"></ul>
+      </div>
+      <div id="emptyNames" class="empty hidden">Nenhum estudante encontrado com os filtros aplicados.</div>
+    </section>
+
+    <details id="duplicatesBox" class="duplicates">
+      <summary>
+        <span>Postagens repetidas tratadas pela regra da última postagem</span>
+        <strong id="duplicateCount">–</strong>
+      </summary>
+      <div id="duplicateList" class="duplicate-list"></div>
+    </details>
+
+    <footer class="footer">
+      <span>Base: Entrega da A3.xlsx · Regra aplicada: última postagem para estudantes repetidos.</span>
+      <span>Atualizado em 10/06/2026 · Professor Alexandre de Cássio Rodrigues</span>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const groups = [
+  {
+    "id": 1,
+    "sourceRow": 2,
+    "submittedAt": "18/05/2026 20:17",
+    "projectTitle": "Análise de esforço físico em atletas",
+    "purpose": "Sistema para análise de esforço físico de atletas de futebol e previsão de risco de lesão",
+    "link": "https://pitch-lab-jv.lovable.app/",
+    "attachment": "",
+    "representativeEmail": "",
+    "grade": "1,0",
+    "students": [
+      {
+        "name": "Ana Luiza Carvalho Pereira Lage",
+        "ra": null
+      },
+      {
+        "name": "Arthur Quirino Boreli",
+        "ra": null
+      },
+      {
+        "name": "Daniel Bandeira de Oliveira",
+        "ra": null
+      },
+      {
+        "name": "Estêvão Oliveira Santos",
+        "ra": null
+      },
+      {
+        "name": "Guilherme Rodrigues Silva",
+        "ra": null
+      },
+      {
+        "name": "Jarmeson Vinicio Neiva Mota",
+        "ra": null
+      },
+      {
+        "name": "João Victor Pereira Gonçalves",
+        "ra": null
+      },
+      {
+        "name": "Luís Felipe Ávila Fialho",
+        "ra": null
+      },
+      {
+        "name": "Luiz Filipe Fernandes Procópio",
+        "ra": null
+      },
+      {
+        "name": "Pedro Henrique Vaz Procopio",
+        "ra": null
+      },
+      {
+        "name": "Vitor Costa De Souza Lima",
+        "ra": null
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "sourceRow": 3,
+    "submittedAt": "18/05/2026 20:54",
+    "projectTitle": "Simulador de variação de tensão elétrica",
+    "purpose": "A finalidade da aplicação é democratizar o entendimento sobre eletricidade, servindo como uma ferramenta de simulação visual tanto para o ambiente acadêmico quanto para a sociedade em geral. O sistema traduz a complexidade teórica da Variação de Tensão em uma interface gráfica intuitiva e em tempo real. Para além dos estudantes, a plataforma foi projetada para capacitar profissionais técnicos e eletricistas autônomos que buscam reciclagem prática, além de hobbistas e consumidores leigos que desejam compreender, de forma tangível, como oscilações na rede elétrica e quedas de tensão afetam o funcionamento e a vida útil dos equipamentos domésticos e industriais. Trata-se de uma solução de código aberto voltada para a acessibilidade do conhecimento técnico e a prevenção de riscos elétricos no cotidiano.",
+    "link": "https://projeto-fisica-gp2.vercel.app/#conceito",
+    "attachment": "",
+    "representativeEmail": "",
+    "grade": "1,0",
+    "students": [
+      {
+        "name": "Amamda Ramos Santana",
+        "ra": "32610856"
+      },
+      {
+        "name": "Antony Ferreira Silva",
+        "ra": "326122275"
+      },
+      {
+        "name": "Felipe Gonçalves Cardoso",
+        "ra": "326123560"
+      },
+      {
+        "name": "Gabriel Arthur Fernandes Gonçalves",
+        "ra": "326130832"
+      },
+      {
+        "name": "Gabriel Patrick Ferreira dos Santos",
+        "ra": "326128693"
+      },
+      {
+        "name": "Gustavo Henrique Silva Miranda",
+        "ra": "32218852"
+      },
+      {
+        "name": "Igor Parreiras Peroni Andrade",
+        "ra": "326121324"
+      },
+      {
+        "name": "Leandro Alves Macedo de Andrade",
+        "ra": "320140471"
+      },
+      {
+        "name": "Maria Clara Soares da Silva",
+        "ra": "326125636"
+      },
+      {
+        "name": "Matheus Henrique Medina",
+        "ra": "326129769"
+      },
+      {
+        "name": "Packile Gabriel Marques",
+        "ra": "326124801"
+      },
+      {
+        "name": "Thawan Henrique Souza Costa",
+        "ra": "326130475"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "sourceRow": 4,
+    "submittedAt": "18/05/2026 21:01",
+    "projectTitle": "Degradação de sinais em redes industriais",
+    "purpose": "A finalidade da aplicação é simular visualmente a degradação de sinais em redes industriais legadas e calcular matematicamente o risco de falhas críticas de comunicação utilizando a Lei de Shannon-Hartley.",
+    "link": "https://gemini.google.com/share/3bb910cdf30d",
+    "attachment": "",
+    "representativeEmail": "",
+    "grade": "1,0",
+    "students": [
+      {
+        "name": "Gabriel Henrique Souza Santos",
+        "ra": "32510526"
+      },
+      {
+        "name": "Joao lucas quites do Carmo",
+        "ra": "32513911"
+      },
+      {
+        "name": "Livia Teixeira Custodio",
+        "ra": "325130139"
+      },
+      {
+        "name": "Lucas Augusto da Silva Benedito",
+        "ra": "325126187"
+      },
+      {
+        "name": "Nathalia Roberta Menezes da Silva",
+        "ra": "32513414"
+      },
+      {
+        "name": "Rayssa Gabrielle Neri dos Santos",
+        "ra": "325125079"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "sourceRow": 5,
+    "submittedAt": "25/05/2026 12:27",
+    "projectTitle": "SolarCalc BH — dimensionamento fotovoltaico",
+    "purpose": "O SolarCalc BH é uma ferramenta web que calcula, com base em física solar real, o número exato de painéis fotovoltaicos necessários para um imóvel em Belo Horizonte, considerando a posição do sol, a geometria do telhado e o consumo do usuário. Seu objetivo é eliminar o superdimensionamento e o subdimensionamento de sistemas solares, conectando consumidores e instaladores em um fluxo simples e preciso, alinhado ao ODS 7 da ONU.",
+    "link": "https://drive.google.com/file/d/1bWKRQJoiBcZYvDYsV2SxfR3DwlozfV-O/view?usp=drive_link",
+    "attachment": "",
+    "representativeEmail": "",
+    "grade": "1,0",
+    "students": [
+      {
+        "name": "Álvaro Lomeu Ribeiro",
+        "ra": "325124403"
+      },
+      {
+        "name": "Federico Leonardo Ponce de León",
+        "ra": "325127809"
+      },
+      {
+        "name": "João Vitor Lopes",
+        "ra": "325228902"
+      },
+      {
+        "name": "Pedro Henrique de Oliveira Carvalho",
+        "ra": "326128840"
+      },
+      {
+        "name": "Ronald Santos Andrade",
+        "ra": "326126679"
+      },
+      {
+        "name": "Thiago Ribeiro Melo",
+        "ra": "326120993"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "sourceRow": 6,
+    "submittedAt": "01/06/2026 15:05",
+    "projectTitle": "IA para previsão de falhas em motores elétricos",
+    "purpose": "Nossa solução emprega Inteligência Artificial para identificar e prever falhas em motores elétricos, permitindo manutenção preditiva, maior disponibilidade dos equipamentos e aumento da produtividade industrial.",
+    "link": "https://gemini.google.com/share/318c9a224a73",
+    "attachment": "",
+    "representativeEmail": "",
+    "grade": "1,0",
+    "students": [
+      {
+        "name": "Bianca vitória Severino Anastácio",
+        "ra": "325217477"
+      },
+      {
+        "name": "Camilly Christie Rodrigues Gomes",
+        "ra": "325224988"
+      },
+      {
+        "name": "Enzo Kersul Souza de Oliveira",
+        "ra": "325217780"
+      },
+      {
+        "name": "Hugo Vargas Silva Speziali",
+        "ra": "325122653"
+      },
+      {
+        "name": "Lucas Felipe Moreira Pinto",
+        "ra": "325114465"
+      },
+      {
+        "name": "Miguel Santiago",
+        "ra": "325129924"
+      },
+      {
+        "name": "Nathan gabriel souza dos anjos",
+        "ra": "325112155"
+      },
+      {
+        "name": "Pedro Henrique Santos Carvalho",
+        "ra": "325117821"
+      },
+      {
+        "name": "Vitor Fonseca De Aquino Silva",
+        "ra": "32518486"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "sourceRow": 7,
+    "submittedAt": "01/06/2026 19:56",
+    "projectTitle": "Roteirização para transportadoras",
+    "purpose": "Fizemos esse aplicativo para auxiliar transportadoras em sua rota de transporte ",
+    "link": "https://trabalhoa3alexandre.netlify.app/",
+    "attachment": "",
+    "representativeEmail": "Jvapaixao@gmail.com",
+    "grade": "1,0",
+    "students": [
+      {
+        "name": "Joao Vitor Andrade Paixao",
+        "ra": "325125264"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "sourceRow": 10,
+    "submittedAt": "01/06/2026 20:05",
+    "projectTitle": "Simulador de ratoeira",
+    "purpose": "Simulador de ratoeira, física aplicada ao design de protótipos",
+    "link": "https://stackblitz.com/edit/vitejs-vite-qglg5ilq?view=preview",
+    "attachment": "",
+    "representativeEmail": "alexandre.h.lage0802@gmail.com",
+    "grade": "1,0",
+    "students": [
+      {
+        "name": "Alexandre Henrique Lage Martins",
+        "ra": "325146309"
+      },
+      {
+        "name": "Fabrício Gonçalves",
+        "ra": "325223414"
+      },
+      {
+        "name": "Gustavo Costa Oliveira Reis",
+        "ra": "325144382"
+      },
+      {
+        "name": "Heitor Kersul Souza de Oliveira",
+        "ra": "325127213"
+      },
+      {
+        "name": "Iago Gomes Martins",
+        "ra": "325217848"
+      },
+      {
+        "name": "João Marcelo De Faria Tavares Reis",
+        "ra": "325224478"
+      },
+      {
+        "name": "Lucas Rodrigues Carvalho",
+        "ra": "325220406"
+      },
+      {
+        "name": "Samuel Davi Magno",
+        "ra": "325219228"
+      },
+      {
+        "name": "Tiago Cesar Bastos",
+        "ra": "325213421"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "sourceRow": 12,
+    "submittedAt": "01/06/2026 21:39",
+    "projectTitle": "BioAudio — conforto e condução sonora",
+    "purpose": "Nosso produto se chama BioAudio. É um sistema de áudio que resolve a \"dor\" do mercado de fones de ouvido: o desconforto físico e a fadiga auditiva em usos prolongados. Diferencial: Ajuste dinâmico baseado em sensores de pressão e física de condução sonora.",
+    "link": "https://gemini.google.com/share/9d1df34f1940",
+    "attachment": "",
+    "representativeEmail": "contadorgustavo@icloud.com",
+    "grade": "1,0",
+    "students": [
+      {
+        "name": "Gabriel de Castro Freitas Ferreira",
+        "ra": null
+      },
+      {
+        "name": "Guilherme Oliveira Brito Reis",
+        "ra": null
+      },
+      {
+        "name": "Gustavo Nunes da Silva",
+        "ra": null
+      },
+      {
+        "name": "Isadora Martins Lima Loures",
+        "ra": null
+      },
+      {
+        "name": "Rayane stephany dos santos Rodrigues",
+        "ra": null
+      },
+      {
+        "name": "Thiago Oliveira Silva",
+        "ra": null
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "sourceRow": 13,
+    "submittedAt": "06/06/2026 21:32",
+    "projectTitle": "Sistema antitombamento de veículos",
+    "purpose": "Sistema Antitombamento de veículos",
+    "link": "https://gemini.google.com/share/83408d7c9d43",
+    "attachment": "",
+    "representativeEmail": "gu.amorim360@gmail.com",
+    "grade": "1,0",
+    "students": [
+      {
+        "name": "Gustavo Lopes Amorim",
+        "ra": null
+      },
+      {
+        "name": "Heitor Moreira Barros Rago",
+        "ra": null
+      },
+      {
+        "name": "João Lucas Rodrigues Souza",
+        "ra": null
+      },
+      {
+        "name": "Luiz Miguel Camargos Abrantes",
+        "ra": null
+      },
+      {
+        "name": "Mateus Philipe Navarro Zerlottini",
+        "ra": null
+      },
+      {
+        "name": "Wesley Junio Moselli Silva",
+        "ra": null
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "sourceRow": 14,
+    "submittedAt": "08/06/2026 10:30",
+    "projectTitle": "Simulação de aspersor com resistência do ar",
+    "purpose": "Criamos uma simulação que prevê melhor o comportamento da água no aspersor, considerando a resistência do ar. Com isso, conseguimos sair da teoria idealizada e chegar em um modelo mais próximo da realidade do campo, ajudando a economizar água, energia e dinheiro.",
+    "link": "https://claude.ai/public/artifacts/d2a3884e-359d-43d9-be5c-079556b35e25",
+    "attachment": "",
+    "representativeEmail": "joaovictorworks06@gmail.com",
+    "grade": "1,0",
+    "students": [
+      {
+        "name": "Artur Rodrigues",
+        "ra": "326124249"
+      },
+      {
+        "name": "Danilo Oliveira Santiago",
+        "ra": "32610824"
+      },
+      {
+        "name": "Davi Bifano Farah",
+        "ra": "32612082"
+      },
+      {
+        "name": "Fernando Amilton Botelho dos Santos",
+        "ra": "326137741"
+      },
+      {
+        "name": "Francisco de Assis Lopes Junior",
+        "ra": "326140424"
+      },
+      {
+        "name": "Gabriel Costa de Oliveira Marcuci",
+        "ra": "326142271"
+      },
+      {
+        "name": "Kaique Drumond de Oliveira",
+        "ra": "316137451"
+      },
+      {
+        "name": "João Victor Gomes Alves",
+        "ra": "326136395"
+      },
+      {
+        "name": "Matheus Cristian Rocha Gomes",
+        "ra": "326138586"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "sourceRow": 15,
+    "submittedAt": "08/06/2026 13:39",
+    "projectTitle": "OxiMetric — autonomia de oxigênio medicinal",
+    "purpose": "Finalidade da Aplicação:  O OxiMetric tem como finalidade auxiliar profissionais da Engenharia Hospitalar, Engenharia Clínica e equipes assistenciais no monitoramento e gerenciamento do consumo de oxigênio medicinal, utilizando unidades de medida reais como pressão (bar), volume (litros), vazão (L/min) e tempo (horas e minutos).  A aplicação permite calcular a autonomia dos cilindros de oxigênio, prever a necessidade de substituição, identificar riscos de desabastecimento e otimizar o planejamento do estoque de gases medicinais. Além disso, serve como ferramenta educacional para demonstrar a aplicação prática de conceitos de física e metrologia em um problema real do ambiente hospitalar.  Com isso, o sistema contribui para aumentar a segurança dos pacientes, melhorar a eficiência operacional e apoiar a tomada de decisões baseada em dados mensuráveis.",
+    "link": "https://gemini.google.com/share/8b6e66c24ddf",
+    "attachment": "",
+    "representativeEmail": "anaraphaela.barreto@gmail.com",
+    "grade": "1,0",
+    "students": [
+      {
+        "name": "Ana Raphaela Chaves Barreto",
+        "ra": null
+      },
+      {
+        "name": "Rafaela Cossão de Novais",
+        "ra": null
+      },
+      {
+        "name": "João Matheus Quintiliano Souza",
+        "ra": null
+      },
+      {
+        "name": "Vinicius Fernandes Filgueiras",
+        "ra": null
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "sourceRow": 16,
+    "submittedAt": "08/06/2026 17:42",
+    "projectTitle": "Clever Park Assist — mobilidade e estacionamento urbano",
+    "purpose": "1. Otimização Espaço-Temporal da Mobilidade no Centro Urbano:A finalidade primária da aplicação é reordenar o fluxo logístico de veículos que convergem para a região central e acadêmica da cidade. Ao transformar a busca analógica por vagas em um processo digital e preditivo, o aplicativo erradica o comportamento de deslocamento estocástico (aleatório) dos motoristas no hipercentro. Através da ordenação das vagas baseada na menor distância ortogonal real (Métrica de Manhattan), o sistema minimiza o tempo de saturação da via por veículos em marcha lenta. 2. Sustentabilidade e Mitigação de Externalidades Negativas (Engenharia Ambiental e Urbana):Sob o aspecto ecológico, a aplicação final atua diretamente na redução da pegada de carbono do município. Menos tempo circulando à procura de estacionamento reflete-se na diminuição imediata da queima de combustíveis fósseis e na emissão de gases de efeito estufa e material particulado na atmosfera central. Adicionalmente, mitigam-se os gargalos cinemáticos que sobrecarregam as interseções viárias nos horários de pico escolar e comercial. 3. Governança Pública Baseada em Dados (Data-Driven Traffic Engineering): Além do suporte ao motorista, a aplicação destina-se a servir como uma ferramenta de infraestrutura para autarquias municipais de trânsito (como a BHTRANS). Por meio do Dashboard de Gestão Pública, o aplicativo cumpre a finalidade de converter dados de sensoriamento pontual em indicadores macro: taxas de ocupação volumétrica por zonas, identificação estatística de estacionamentos irregulares e monitoramento de streaming da rede. Isso viabiliza o planejamento de políticas públicas de tráfego asfáltico, elasticidade de preços em zonas rotativas e otimização das diretrizes de mobilidade ativa na malha urbana central.",
+    "link": "https://clever-park-assist.lovable.app/",
+    "attachment": "",
+    "representativeEmail": "otavioleal378@gmail.com; matheustavaresalves@gmail.com",
+    "grade": "1,0",
+    "students": [
+      {
+        "name": "Cesar Assis",
+        "ra": "325130575"
+      },
+      {
+        "name": "Lucas José",
+        "ra": "32524458"
+      },
+      {
+        "name": "Lucas Santos",
+        "ra": "32524300"
+      },
+      {
+        "name": "Matheus Tavares",
+        "ra": "324228909"
+      },
+      {
+        "name": "Otávio Leal",
+        "ra": "32512433"
+      },
+      {
+        "name": "Vinícius Araújo",
+        "ra": "325211094"
+      },
+      {
+        "name": "Wiris Ferreira de Souza",
+        "ra": "325230599"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "sourceRow": 17,
+    "submittedAt": "08/06/2026 19:12",
+    "projectTitle": "AeroAL — previsão de qualidade de produto",
+    "purpose": "Desenvolver um projeto para que possamos prever, a qualidade do produto antes da fabricação evitando gastos desnecessarios no projeto.",
+    "link": "https://mateuspborges.github.io/AeroAL/#top",
+    "attachment": "https://drive.google.com/open?id=1i4jUljmkRwLtgelkZeX-0U1D34Lb9ko0",
+    "representativeEmail": "mateusborges8003@gmail.com",
+    "grade": "1,0",
+    "students": [
+      {
+        "name": "Bernado Brancaccio de Carvalho Pereira",
+        "ra": "326128449"
+      },
+      {
+        "name": "Bernado José Ferreira da Silva",
+        "ra": "326116126"
+      },
+      {
+        "name": "Gabriel de Oliveira Tavares",
+        "ra": "326116126"
+      },
+      {
+        "name": "Iure de Oliveira",
+        "ra": "326126764"
+      },
+      {
+        "name": "Iury Gustavo Oliveira Dias",
+        "ra": "326124881"
+      },
+      {
+        "name": "Juliana da Silva Duretti",
+        "ra": "326142223"
+      },
+      {
+        "name": "Mateus Pereira Borges",
+        "ra": "326117692"
+      },
+      {
+        "name": "Umberto Veneroso Neto",
+        "ra": "326122868"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "sourceRow": 18,
+    "submittedAt": "08/06/2026 19:17",
+    "projectTitle": "Dimensionamento de motores para guindastes",
+    "purpose": "Dimensionamento de Motores para Guindastes de Construção Civil",
+    "link": "https://gemini.google.com/share/68fb9278d8ac",
+    "attachment": "",
+    "representativeEmail": "luizzsilva1201@gmail.com",
+    "grade": "1,0",
+    "students": [
+      {
+        "name": "Gustavo Christopher Nunes Ramos",
+        "ra": null
+      },
+      {
+        "name": "Iago da Silva Miranda",
+        "ra": null
+      },
+      {
+        "name": "Nicolas Azevedo Freire de Santana e Estanislau",
+        "ra": null
+      },
+      {
+        "name": "Yan Vieira Roussos",
+        "ra": null
+      },
+      {
+        "name": "Luiz Felipe Cunha da Silva",
+        "ra": null
+      },
+      {
+        "name": "Cristal Figueiredo Andrade",
+        "ra": null
+      },
+      {
+        "name": "Bruno Rabelo",
+        "ra": null
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "sourceRow": 19,
+    "submittedAt": "08/06/2026 19:24",
+    "projectTitle": "ThermalGuard — risco de dilatação térmica",
+    "purpose": "O ThermalGuard é um projeto de Engenharia de Software voltado para a simulação física com suporte de Inteligência Artificial. Sua finalidade é projetar um sistema capaz de integrar dados e definições físicas, servindo como uma ferramenta para monitoramento, testes e modelagem estrutural apoiada por IA. Na prática, o ThermalGuard AI analisa em tempo real a combinação de material, temperatura, dimensão da placa e espessura do rejunte para prever com precisão o risco de dilatação térmica excessiva — antes da execução da obra.",
+    "link": "https://thermguard-ei6nryie.manus.space/",
+    "attachment": "",
+    "representativeEmail": "larissatomazdesouza6@gmail.com",
+    "grade": "1,0",
+    "students": [
+      {
+        "name": "Gabriel Marques",
+        "ra": null
+      },
+      {
+        "name": "Larissa Tomaz de Souza",
+        "ra": null
+      },
+      {
+        "name": "Lucas Alves Caetano",
+        "ra": null
+      },
+      {
+        "name": "Luiz Felipe Marques",
+        "ra": null
+      },
+      {
+        "name": "Marjorie Gabrielly",
+        "ra": null
+      },
+      {
+        "name": "Nycolas Leanderson",
+        "ra": null
+      },
+      {
+        "name": "Rafael Rodrigues C.",
+        "ra": null
+      },
+      {
+        "name": "Saulo Dutra",
+        "ra": null
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "sourceRow": 20,
+    "submittedAt": "08/06/2026 20:33",
+    "projectTitle": "GeoRoute BH — otimização de rotas urbanas",
+    "purpose": "O GeoRoute BH é uma aplicação web interativa desenvolvida com a finalidade de modelar, visualizar e otimizar rotas de deslocamento terrestre em perímetros urbanos reais, utilizando Belo Horizonte como cenário prático.  O objetivo principal do projeto é demonstrar a fusão entre a engenharia de software e as ciências exatas, cumprindo três funções essenciais:  Aplicação Prática da Matemática e Física: Traduz equações físicas de cinemática escalar (v=Δs/Δt) e conceitos de geometria analítica em algoritmos automatizados que calculam distância e tempo precisos através de malhas viárias.  Integração de Sistemas em Tempo Real: Conecta o usuário a bancos de dados cartográficos e motores de busca globais (Geocoding), permitindo que qualquer endereço digitado livremente seja convertido instantaneamente em coordenadas geográficas (latitude e longitude).  Solução Logística Automatizada: Substitui modelos teóricos de linhas retas por análises complexas baseadas na Teoria dos Grafos, mapeando o trajeto real de ruas e avenidas para traçar o melhor caminho físico disponível.  Em suma: A finalidade da aplicação desenvolvida por Gabriel Teixeira de Menezes e Josué Araújo Mendes é provar como ferramentas modernas de programação conseguem resolver problemas de logística do mundo real (como o funcionamento de um GPS/Waze) utilizando a base teórica da física e da matemática.",
+    "link": "https://ubiquitous-travesseiro-2a575d.netlify.app/",
+    "attachment": "",
+    "representativeEmail": "josuemendes354@gmail.com",
+    "grade": "1,0",
+    "students": [
+      {
+        "name": "Gabriel Teixeira de Menezes",
+        "ra": null
+      },
+      {
+        "name": "Josue Araujo Mendes",
+        "ra": null
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "sourceRow": 21,
+    "submittedAt": "08/06/2026 20:39",
+    "projectTitle": "Análise de limite de velocidade",
+    "purpose": "Analisar o limite de velocidade de automóveis em num dado intervalo de tempo e distância",
+    "link": "https://friendly-frangollo-3309bf.netlify.app/",
+    "attachment": "",
+    "representativeEmail": "gustavoduartefonseca@gmail.com",
+    "grade": "1,0",
+    "students": [
+      {
+        "name": "Pedro Daniel de Oliveira Marques Silva",
+        "ra": null
+      },
+      {
+        "name": "Alexandre Magno Pianetti Junior",
+        "ra": null
+      },
+      {
+        "name": "Miguel Otoni Simões",
+        "ra": null
+      },
+      {
+        "name": "Gustavo Duarte Fonseca",
+        "ra": null
+      },
+      {
+        "name": "Mateus Mendes Assunção",
+        "ra": null
+      },
+      {
+        "name": "Pablo Wendell Fernandes Ferreira",
+        "ra": null
+      },
+      {
+        "name": "Davi Cota Moraes Magalhães",
+        "ra": null
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "sourceRow": 22,
+    "submittedAt": "08/06/2026 22:16",
+    "projectTitle": "Tempo de resfriamento de peças",
+    "purpose": "Tempo de resfriamento de peças",
+    "link": "https://gemini.google.com/share/48406f9a8175",
+    "attachment": "",
+    "representativeEmail": "larissaesona@gmail.com",
+    "grade": "1,0",
+    "students": [
+      {
+        "name": "Gabriel Cristian Soares dos Santos",
+        "ra": "326129951"
+      },
+      {
+        "name": "Larissa Gabriela Lopes De Souza",
+        "ra": "325145812"
+      },
+      {
+        "name": "Luís Otávio Valadares de Sousa",
+        "ra": "326128886"
+      },
+      {
+        "name": "Ray Martins Santos de Oliveira",
+        "ra": "326130513"
+      },
+      {
+        "name": "Sofia lares Silva Hemerly",
+        "ra": "326119115"
+      },
+      {
+        "name": "Tiago Nascimento dos santos Cardoso",
+        "ra": "326120020"
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "sourceRow": 23,
+    "submittedAt": "08/06/2026 22:46",
+    "projectTitle": "Simulador de vento e rota de drones",
+    "purpose": "É basicamente um simulador visual para entender como o vento tira um drone da rota e como a gente usa a soma de vetores para corrigir o caminho dele.",
+    "link": "https://gemini.google.com/share/5b871c650c92",
+    "attachment": "",
+    "representativeEmail": "viniciusneuto@gmail.com",
+    "grade": "1,0",
+    "students": [
+      {
+        "name": "Davi Xavier Brum",
+        "ra": "325129973"
+      },
+      {
+        "name": "Fernando Almeida Leite Ferandes",
+        "ra": "325228910"
+      },
+      {
+        "name": "Gabriel Scoralik Silva Dias",
+        "ra": "325121295"
+      },
+      {
+        "name": "Vinicius Neuto Espinosa Campos",
+        "ra": "325121170"
+      }
+    ]
+  }
+];
+
+    const originalSummary = {
+  "originalGroups": 22,
+  "originalStudentRecords": 143,
+  "consideredGroups": 19,
+  "consideredStudents": 128,
+  "duplicateRecordsIgnored": 15
+};
+
+    const duplicateResolutions = [
+  {
+    "name": "Bruno Rabelo",
+    "ignoredGroupId": 8,
+    "ignoredProjectTitle": "Dimensionamento de motores para guindastes",
+    "ignoredSubmittedAt": "01/06/2026 20:04",
+    "keptGroupId": 17,
+    "keptProjectTitle": "Dimensionamento de motores para guindastes",
+    "keptSubmittedAt": "08/06/2026 19:17"
+  },
+  {
+    "name": "Cristal Figueiredo Andrade",
+    "ignoredGroupId": 8,
+    "ignoredProjectTitle": "Dimensionamento de motores para guindastes",
+    "ignoredSubmittedAt": "01/06/2026 20:04",
+    "keptGroupId": 17,
+    "keptProjectTitle": "Dimensionamento de motores para guindastes",
+    "keptSubmittedAt": "08/06/2026 19:17"
+  },
+  {
+    "name": "Gabriel Costa de Oliveira Marcuci",
+    "ignoredGroupId": 7,
+    "ignoredProjectTitle": "Lançamento oblíquo em irrigação por aspersão",
+    "ignoredSubmittedAt": "01/06/2026 19:58",
+    "keptGroupId": 13,
+    "keptProjectTitle": "Simulação de aspersor com resistência do ar",
+    "keptSubmittedAt": "08/06/2026 10:30"
+  },
+  {
+    "name": "Gustavo Christopher Nunes Ramos",
+    "ignoredGroupId": 8,
+    "ignoredProjectTitle": "Dimensionamento de motores para guindastes",
+    "ignoredSubmittedAt": "01/06/2026 20:04",
+    "keptGroupId": 17,
+    "keptProjectTitle": "Dimensionamento de motores para guindastes",
+    "keptSubmittedAt": "08/06/2026 19:17"
+  },
+  {
+    "name": "Gustavo Christopher Nunes Ramos",
+    "ignoredGroupId": 9,
+    "ignoredProjectTitle": "Simulador de ratoeira",
+    "ignoredSubmittedAt": "01/06/2026 20:05",
+    "keptGroupId": 17,
+    "keptProjectTitle": "Dimensionamento de motores para guindastes",
+    "keptSubmittedAt": "08/06/2026 19:17"
+  },
+  {
+    "name": "Iago da Silva Miranda",
+    "ignoredGroupId": 8,
+    "ignoredProjectTitle": "Dimensionamento de motores para guindastes",
+    "ignoredSubmittedAt": "01/06/2026 20:04",
+    "keptGroupId": 17,
+    "keptProjectTitle": "Dimensionamento de motores para guindastes",
+    "keptSubmittedAt": "08/06/2026 19:17"
+  },
+  {
+    "name": "Luiz Felipe Cunha da Silva",
+    "ignoredGroupId": 8,
+    "ignoredProjectTitle": "Dimensionamento de motores para guindastes",
+    "ignoredSubmittedAt": "01/06/2026 20:04",
+    "keptGroupId": 17,
+    "keptProjectTitle": "Dimensionamento de motores para guindastes",
+    "keptSubmittedAt": "08/06/2026 19:17"
+  },
+  {
+    "name": "Nicolas Azevedo Freire de Santana e Estanislau",
+    "ignoredGroupId": 8,
+    "ignoredProjectTitle": "Dimensionamento de motores para guindastes",
+    "ignoredSubmittedAt": "01/06/2026 20:04",
+    "keptGroupId": 17,
+    "keptProjectTitle": "Dimensionamento de motores para guindastes",
+    "keptSubmittedAt": "08/06/2026 19:17"
+  },
+  {
+    "name": "Yan Vieira Roussos",
+    "ignoredGroupId": 8,
+    "ignoredProjectTitle": "Dimensionamento de motores para guindastes",
+    "ignoredSubmittedAt": "01/06/2026 20:04",
+    "keptGroupId": 17,
+    "keptProjectTitle": "Dimensionamento de motores para guindastes",
+    "keptSubmittedAt": "08/06/2026 19:17"
+  },
+  {
+    "name": "Vinicius Neuto Espinosa Campos",
+    "ignoredGroupId": 10,
+    "ignoredProjectTitle": "Otimização de trajetória de drones de entrega",
+    "ignoredSubmittedAt": "01/06/2026 20:14",
+    "keptGroupId": 22,
+    "keptProjectTitle": "Simulador de vento e rota de drones",
+    "keptSubmittedAt": "08/06/2026 22:46"
+  },
+  {
+    "name": "Gabriel Scoralik Silva Dias",
+    "ignoredGroupId": 10,
+    "ignoredProjectTitle": "Otimização de trajetória de drones de entrega",
+    "ignoredSubmittedAt": "01/06/2026 20:14",
+    "keptGroupId": 22,
+    "keptProjectTitle": "Simulador de vento e rota de drones",
+    "keptSubmittedAt": "08/06/2026 22:46"
+  },
+  {
+    "name": "Davi Xavier Brum",
+    "ignoredGroupId": 10,
+    "ignoredProjectTitle": "Otimização de trajetória de drones de entrega",
+    "ignoredSubmittedAt": "01/06/2026 20:14",
+    "keptGroupId": 22,
+    "keptProjectTitle": "Simulador de vento e rota de drones",
+    "keptSubmittedAt": "08/06/2026 22:46"
+  },
+  {
+    "name": "Fernando Almeida Leite Ferandes",
+    "ignoredGroupId": 10,
+    "ignoredProjectTitle": "Otimização de trajetória de drones de entrega",
+    "ignoredSubmittedAt": "01/06/2026 20:14",
+    "keptGroupId": 22,
+    "keptProjectTitle": "Simulador de vento e rota de drones",
+    "keptSubmittedAt": "08/06/2026 22:46"
+  },
+  {
+    "name": "Danilo Oliveira Santiago",
+    "ignoredGroupId": 4,
+    "ignoredProjectTitle": "SolarCalc BH — dimensionamento fotovoltaico",
+    "ignoredSubmittedAt": "25/05/2026 12:27",
+    "keptGroupId": 13,
+    "keptProjectTitle": "Simulação de aspersor com resistência do ar",
+    "keptSubmittedAt": "08/06/2026 10:30"
+  },
+  {
+    "name": "Artur Rodrigues",
+    "ignoredGroupId": 4,
+    "ignoredProjectTitle": "SolarCalc BH — dimensionamento fotovoltaico",
+    "ignoredSubmittedAt": "25/05/2026 12:27",
+    "keptGroupId": 13,
+    "keptProjectTitle": "Simulação de aspersor com resistência do ar",
+    "keptSubmittedAt": "08/06/2026 10:30"
+  }
+];
+
+    const state = {
+      view: "groups",
+      query: "",
+      group: "all"
+    };
+
+    const $ = (selector) => document.querySelector(selector);
+
+    function normalizeText(value) {
+      return String(value || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    function normalizeName(value) {
+      return normalizeText(value)
+        .replace(/[^a-z\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function groupText(group) {
+      return [
+        group.id,
+        group.projectTitle,
+        group.purpose,
+        group.link,
+        group.attachment,
+        group.representativeEmail,
+        group.students.map(student => [student.name, student.ra].join(" ")).join(" ")
+      ].join(" ");
+    }
+
+    function recordText(record) {
+      return [
+        record.student.name,
+        record.student.ra,
+        record.group.id,
+        record.group.projectTitle,
+        record.group.purpose,
+        record.group.link,
+        record.group.attachment,
+        record.group.representativeEmail
+      ].join(" ");
+    }
+
+    function allStudentRecords() {
+      return groups.flatMap(group => group.students.map(student => ({ group, student })));
+    }
+
+    function getFilteredGroups() {
+      const query = normalizeText(state.query);
+      return groups.filter(group => {
+        const groupMatches = state.group === "all" || String(group.id) === state.group;
+        const queryMatches = !query || normalizeText(groupText(group)).includes(query);
+        return groupMatches && queryMatches;
+      });
+    }
+
+    function getFilteredRecords() {
+      const query = normalizeText(state.query);
+      return allStudentRecords().filter(record => {
+        const groupMatches = state.group === "all" || String(record.group.id) === state.group;
+        const queryMatches = !query || normalizeText(recordText(record)).includes(query);
+        return groupMatches && queryMatches;
+      });
+    }
+
+    function getUniqueNameCount(records) {
+      return new Set(records.map(record => normalizeName(record.student.name)).filter(Boolean)).size;
+    }
+
+    function firstAccess(group) {
+      return group.link || group.attachment || "";
+    }
+
+    function createEl(tag, className, text) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text !== undefined && text !== null) el.textContent = text;
+      return el;
+    }
+
+    function createButtonLink(label, href, className = "button") {
+      const a = createEl("a", className, label);
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      return a;
+    }
+
+    function renderStats() {
+      const records = allStudentRecords();
+      $("#statGroups").textContent = groups.length;
+      $("#statStudents").textContent = records.length;
+      $("#statUnique").textContent = originalSummary.duplicateRecordsIgnored;
+    }
+
+    function populateSelect() {
+      const select = $("#groupSelect");
+      groups.forEach(group => {
+        const option = document.createElement("option");
+        option.value = group.id;
+        option.textContent = `Grupo ${String(group.id).padStart(2, "0")} · ${group.projectTitle}`;
+        select.appendChild(option);
+      });
+    }
+
+    function renderCards() {
+      const grid = $("#cardsGrid");
+      const empty = $("#emptyGroups");
+      const filtered = getFilteredGroups();
+
+      grid.innerHTML = "";
+      empty.classList.toggle("hidden", filtered.length > 0);
+
+      filtered.forEach(group => {
+        const card = createEl("article", "card");
+
+        const top = createEl("div", "card-top");
+        top.appendChild(createEl("span", "tag", `Grupo ${String(group.id).padStart(2, "0")}`));
+        top.appendChild(createEl("span", "grade", `Nota ${group.grade}`));
+        card.appendChild(top);
+
+        card.appendChild(createEl("h3", "", group.projectTitle));
+
+        const meta = createEl("div", "meta");
+        meta.appendChild(createEl("span", "", `${group.students.length} estudante${group.students.length === 1 ? "" : "s"}`));
+        meta.appendChild(createEl("span", "", `Linha ${group.sourceRow} da planilha`));
+        if (group.submittedAt) meta.appendChild(createEl("span", "", `Enviado em ${group.submittedAt}`));
+        card.appendChild(meta);
+
+        const purpose = String(group.purpose || "").trim();
+        const shortPurpose = purpose.length > 260 ? `${purpose.slice(0, 260).trim()}…` : purpose;
+        card.appendChild(createEl("p", "purpose", shortPurpose || "Finalidade não informada."));
+
+        if (purpose.length > 260) {
+          const details = document.createElement("details");
+          const summary = createEl("summary", "", "Ver finalidade completa");
+          const p = createEl("p", "", purpose);
+          details.appendChild(summary);
+          details.appendChild(p);
+          card.appendChild(details);
+        }
+
+        const studentsBox = createEl("div", "students");
+        studentsBox.appendChild(createEl("h4", "", "Integrantes"));
+        const ul = createEl("ul", "student-list");
+        group.students.forEach(student => {
+          const li = document.createElement("li");
+          li.appendChild(createEl("span", "", student.name || "Nome não informado"));
+          li.appendChild(createEl("small", "", student.ra ? `RA ${student.ra}` : "RA não informado"));
+          ul.appendChild(li);
+        });
+        studentsBox.appendChild(ul);
+
+        card.appendChild(studentsBox);
+
+        const actions = createEl("div", "card-actions");
+        if (group.link) actions.appendChild(createButtonLink("Acessar solução", group.link, "button primary"));
+        if (group.attachment) actions.appendChild(createButtonLink(group.link ? "Acessar anexo" : "Acessar entrega", group.attachment, "button"));
+        if (group.representativeEmail) {
+          const email = createButtonLink("E-mail do representante", `mailto:${group.representativeEmail}`, "button");
+          actions.appendChild(email);
+        }
+        if (!group.link && !group.attachment) actions.appendChild(createEl("span", "tag", "Link não informado"));
+        card.appendChild(actions);
+
+        grid.appendChild(card);
+      });
+    }
+
+    function renderStudentsTable() {
+      const tbody = $("#studentsTable");
+      const empty = $("#emptyStudents");
+      const records = getFilteredRecords().slice().sort((a, b) =>
+        String(a.student.name || "").localeCompare(String(b.student.name || ""), "pt-BR", { sensitivity: "base" }) ||
+        String(a.student.ra || "").localeCompare(String(b.student.ra || ""), "pt-BR", { sensitivity: "base" })
+      );
+
+      tbody.innerHTML = "";
+      empty.classList.toggle("hidden", records.length > 0);
+
+      const frag = document.createDocumentFragment();
+
+      records.forEach(({ group, student }) => {
+        const tr = document.createElement("tr");
+
+        const name = document.createElement("td");
+        name.appendChild(createEl("span", "student-name", student.name || "Nome não informado"));
+        tr.appendChild(name);
+
+        tr.appendChild(createEl("td", "", student.ra || "—"));
+        tr.appendChild(createEl("td", "", `Grupo ${String(group.id).padStart(2, "0")}`));
+        tr.appendChild(createEl("td", "", group.projectTitle));
+
+        const grade = document.createElement("td");
+        grade.appendChild(createEl("span", "pill", group.grade));
+        tr.appendChild(grade);
+
+        const linkCell = document.createElement("td");
+        if (group.link) linkCell.appendChild(createButtonLink("Solução", group.link, "small-link"));
+        if (group.link && group.attachment) linkCell.appendChild(document.createTextNode(" · "));
+        if (group.attachment) linkCell.appendChild(createButtonLink(group.link ? "Anexo" : "Entrega", group.attachment, "small-link"));
+        if (!group.link && !group.attachment) linkCell.textContent = "—";
+        tr.appendChild(linkCell);
+
+        frag.appendChild(tr);
+      });
+
+      tbody.appendChild(frag);
+    }
+
+
+    function renderNamesList() {
+      const list = $("#namesList");
+      const empty = $("#emptyNames");
+      const records = getFilteredRecords().slice().sort((a, b) =>
+        String(a.student.name || "").localeCompare(String(b.student.name || ""), "pt-BR", { sensitivity: "base" })
+      );
+
+      list.innerHTML = "";
+      empty.classList.toggle("hidden", records.length > 0);
+
+      const frag = document.createDocumentFragment();
+      records.forEach(({ student }) => {
+        frag.appendChild(createEl("li", "", student.name || "Nome não informado"));
+      });
+      list.appendChild(frag);
+    }
+
+    function renderResultHeader() {
+      const filteredGroups = getFilteredGroups();
+      const filteredRecords = getFilteredRecords();
+
+      if (state.view === "groups") {
+        $("#viewTitle").textContent = "Visão por grupos";
+        $("#viewSubtitle").textContent = "Projetos, finalidades, links e integrantes considerados após a regra da última postagem.";
+        $("#resultCount").textContent = `${filteredGroups.length} grupo${filteredGroups.length === 1 ? "" : "s"} encontrado${filteredGroups.length === 1 ? "" : "s"}`;
+      } else if (state.view === "students") {
+        $("#viewTitle").textContent = "Visão por estudante";
+        $("#viewSubtitle").textContent = "Lista individual em ordem alfabética, independentemente do grupo, com projeto, link e nota sugerida para lançamento.";
+        $("#resultCount").textContent = `${filteredRecords.length} estudante${filteredRecords.length === 1 ? "" : "s"} encontrado${filteredRecords.length === 1 ? "" : "s"}`;
+      } else {
+        $("#viewTitle").textContent = "Lista alfabética de estudantes";
+        $("#viewSubtitle").textContent = "Somente os nomes dos estudantes considerados para lançamento, em ordem alfabética.";
+        $("#resultCount").textContent = `${filteredRecords.length} nome${filteredRecords.length === 1 ? "" : "s"} encontrado${filteredRecords.length === 1 ? "" : "s"}`;
+      }
+    }
+
+    function renderDuplicates() {
+      $("#duplicateCount").textContent = `${duplicateResolutions.length} registro${duplicateResolutions.length === 1 ? "" : "s"}`;
+
+      const list = $("#duplicateList");
+      list.innerHTML = "";
+      if (!duplicateResolutions.length) {
+        list.appendChild(createEl("div", "duplicate-item", "Nenhuma repetição evidente de nome foi encontrada."));
+        return;
+      }
+
+      duplicateResolutions.forEach(item => {
+        const row = createEl("div", "duplicate-item");
+        row.appendChild(createEl("strong", "", item.name || "Nome não informado"));
+        row.appendChild(createEl(
+          "span",
+          "",
+          `Postagem anterior desconsiderada: Grupo ${String(item.ignoredGroupId).padStart(2, "0")} — ${item.ignoredProjectTitle} (${item.ignoredSubmittedAt}).`
+        ));
+        row.appendChild(createEl(
+          "span",
+          "",
+          `Última postagem considerada: Grupo ${String(item.keptGroupId).padStart(2, "0")} — ${item.keptProjectTitle} (${item.keptSubmittedAt}).`
+        ));
+        list.appendChild(row);
+      });
+    }
+
+    function toggleView(view) {
+      state.view = view;
+      $("#groupsView").classList.toggle("hidden", view !== "groups");
+      $("#studentsView").classList.toggle("hidden", view !== "students");
+      $("#namesView").classList.toggle("hidden", view !== "names");
+
+      document.querySelectorAll(".tab").forEach(tab => {
+        tab.classList.toggle("active", tab.dataset.view === view);
+      });
+
+      render();
+    }
+
+    function render() {
+      renderResultHeader();
+      if (state.view === "groups") {
+        renderCards();
+      } else if (state.view === "students") {
+        renderStudentsTable();
+      } else {
+        renderNamesList();
+      }
+    }
+
+    function showToast(message) {
+      const toast = $("#toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function bindEvents() {
+      $("#searchInput").addEventListener("input", event => {
+        state.query = event.target.value;
+        render();
+      });
+
+      $("#groupSelect").addEventListener("change", event => {
+        state.group = event.target.value;
+        render();
+      });
+
+      document.querySelectorAll(".tab").forEach(tab => {
+        tab.addEventListener("click", () => toggleView(tab.dataset.view));
+      });
+
+
+      $("#clearFilters").addEventListener("click", () => {
+        state.query = "";
+        state.group = "all";
+        $("#searchInput").value = "";
+        $("#groupSelect").value = "all";
+        render();
+        showToast("Filtros limpos.");
+      });
+    }
+
+    renderStats();
+    populateSelect();
+    renderDuplicates();
+    bindEvents();
+    render();
+  </script>
+</body>
+</html>
